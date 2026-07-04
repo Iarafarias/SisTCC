@@ -1,0 +1,449 @@
+.page {
+  display: grid;
+  gap: 1rem;
+}
+
+.hero {
+  min-height: 108px;
+  border-radius: 1.1rem;
+  padding: 1.35rem 1.6rem;
+  background: linear-gradient(90deg, #edf4ff 0%, #f4f8ff 100%);
+  box-shadow: 0 6px 18px rgba(10, 41, 102, 0.04);
+  display: flex;
+  align-items: center;
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  color: #1f53b2;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.title {
+  margin: 0;
+  color: #45556f;
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  font-weight: 700;
+}
+
+.card {
+  border: 1px solid #edf0f5;
+  border-radius: 1.2rem;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.035);
+  padding: 1rem;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.cardHeaderActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cardTitle {
+  margin: 0;
+  color: #334155;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.cardSubtitle {
+  margin: 0.2rem 0 0;
+  color: #64748b;
+  font-size: 0.84rem;
+}
+
+.countPill {
+  border-radius: 999px;
+  border: 1px solid #dbeafe;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.3rem 0.65rem;
+}
+
+.createButton {
+  height: 32px;
+  border-radius: 0.6rem;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.65rem;
+}
+
+.createButton:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+
+.filtersRow {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) auto auto;
+  gap: 0.65rem;
+  align-items: end;
+}
+
+.filterGroup {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.filterLabel {
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.select,
+.input {
+  height: 40px;
+  border: 1px solid #dbe3ef;
+  border-radius: 0.6rem;
+  background: #fff;
+  color: #334155;
+  font-size: 0.84rem;
+  padding: 0 0.68rem;
+  outline: none;
+}
+
+.select:focus,
+.input:focus {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 2px #dbeafe;
+}
+
+.filterButton,
+.clearButton {
+  height: 40px;
+  border-radius: 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  cursor: pointer;
+}
+
+.filterButton {
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.filterButton:hover {
+  border-color: #93c5fd;
+  background: #dbeafe;
+}
+
+.clearButton {
+  border: 1px solid #dbe3ef;
+  background: #fff;
+  color: #475569;
+}
+
+.clearButton:hover {
+  background: #f8fafc;
+}
+
+.tableWrap {
+  margin-top: 0.85rem;
+  border-radius: 0.8rem;
+  border: 1px solid #edf1f7;
+  overflow: auto;
+}
+
+.table {
+  min-width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  text-align: left;
+  padding: 0.68rem 0.8rem;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.table td {
+  padding: 0.68rem 0.8rem;
+  border-top: 1px solid #edf1f7;
+  color: #1e293b;
+  font-size: 0.85rem;
+}
+
+.titleCell {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.descriptionCell {
+  color: #475569;
+  max-width: 320px;
+}
+
+.viewButton {
+  height: 30px;
+  border: 1px solid #dbe3ef;
+  border-radius: 0.55rem;
+  background: #fff;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  cursor: pointer;
+}
+
+.viewButton:hover {
+  background: #f8fafc;
+}
+
+.emptyCell {
+  text-align: center;
+  color: #64748b;
+  padding: 1rem;
+}
+
+.badge {
+  border-radius: 999px;
+  padding: 0.16rem 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.badgeBlue {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.badgeAmber {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.badgeGreen {
+  background: #dcfce7;
+  color: #047857;
+}
+
+.badgeNeutral {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.statusText {
+  margin: 0.85rem 0 0;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.errorText {
+  margin: 0.85rem 0 0;
+  color: #be123c;
+  font-size: 0.9rem;
+}
+
+.successText {
+  margin: 0.85rem 0 0;
+  color: #047857;
+  font-size: 0.9rem;
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 60;
+}
+
+.modalCard {
+  width: min(720px, 100%);
+  border-radius: 0.9rem;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+  padding: 1rem;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.modalTitle {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.modalSubtitle {
+  margin: 0.25rem 0 0;
+  color: #64748b;
+  font-size: 0.84rem;
+}
+
+.closeModalButton {
+  height: 32px;
+  border: 1px solid #dbe3ef;
+  border-radius: 0.6rem;
+  background: #fff;
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0 0.7rem;
+  cursor: pointer;
+}
+
+.closeModalButton:hover {
+  background: #f8fafc;
+}
+
+.modalForm {
+  margin-top: 0.9rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.textarea {
+  min-height: 96px;
+  border: 1px solid #dbe3ef;
+  border-radius: 0.6rem;
+  background: #fff;
+  color: #334155;
+  font-size: 0.84rem;
+  padding: 0.6rem 0.68rem;
+  outline: none;
+  resize: vertical;
+}
+
+.textarea:focus {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 2px #dbeafe;
+}
+
+.modalRow2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.modalActions {
+  margin-top: 0.1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.secondaryButton,
+.dangerButton,
+.primaryButton {
+  height: 38px;
+  border-radius: 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.secondaryButton {
+  border: 1px solid #dbe3ef;
+  background: #fff;
+  color: #475569;
+}
+
+.secondaryButton:hover {
+  background: #f8fafc;
+}
+
+.dangerButton {
+  border: 1px solid #fecdd3;
+  background: #fff1f2;
+  color: #be123c;
+}
+
+.dangerButton:hover {
+  background: #ffe4e6;
+}
+
+.primaryButton {
+  border: 1px solid #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+.primaryButton:hover {
+  background: #1d4ed8;
+}
+
+.primaryButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dangerButton:disabled,
+.secondaryButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 920px) {
+  .hero {
+    padding: 1rem;
+  }
+
+  .cardHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cardHeaderActions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .filtersRow {
+    grid-template-columns: 1fr;
+  }
+
+  .modalRow2 {
+    grid-template-columns: 1fr;
+  }
+
+  .modalActions {
+    justify-content: stretch;
+    flex-direction: column-reverse;
+  }
+}

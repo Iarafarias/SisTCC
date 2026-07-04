@@ -45,21 +45,21 @@ export class MeetingsController {
   @Get(":id")
   @Roles(Role.COORDINATION, Role.ADVISOR, Role.STUDENT)
   @ApiOperation({ summary: "Buscar reunião por ID" })
-  findOne(@Param("id", ParseUUIDPipe) id: string) {
-    return this.meetingsService.findOne(id);
+  findOne(@Req() req: { user: Express.User }, @Param("id", ParseUUIDPipe) id: string) {
+    return this.meetingsService.findOne(req.user, id);
   }
 
   @Patch(":id")
   @Roles(Role.COORDINATION, Role.ADVISOR)
   @ApiOperation({ summary: "Atualizar reunião" })
-  update(@Param("id", ParseUUIDPipe) id: string, @Body() updateMeetingDto: UpdateMeetingDto) {
-    return this.meetingsService.update(id, updateMeetingDto);
+  update(@Req() req: { user: Express.User }, @Param("id", ParseUUIDPipe) id: string, @Body() updateMeetingDto: UpdateMeetingDto) {
+    return this.meetingsService.update(req.user, id, updateMeetingDto);
   }
 
   @Delete(":id")
   @Roles(Role.COORDINATION, Role.ADVISOR)
   @ApiOperation({ summary: "Remover reunião" })
-  remove(@Param("id", ParseUUIDPipe) id: string) {
-    return this.meetingsService.remove(id);
+  remove(@Req() req: { user: Express.User }, @Param("id", ParseUUIDPipe) id: string) {
+    return this.meetingsService.remove(req.user, id);
   }
 }

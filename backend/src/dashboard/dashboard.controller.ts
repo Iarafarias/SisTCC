@@ -1,4 +1,4 @@
-import { Controller, Get, UseGuards } from "@nestjs/common";
+import { Controller, Get, UseGuards, Query } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { Role } from "@prisma/client";
 import { Roles } from "../common/decorators/roles.decorator";
@@ -15,8 +15,20 @@ export class DashboardController {
   constructor(private readonly dashboardService: DashboardService) {}
 
   @Get("stats")
-  @ApiOperation({ summary: "Estatísticas do dashboard administrativo" })
+  @ApiOperation({ summary: "Estatisticas do dashboard administrativo" })
   getStats() {
     return this.dashboardService.getStats();
+  }
+
+  @Get("coordination")
+  @ApiOperation({ summary: "Visao consolidada do painel da coordenacao" })
+  getCoordinationOverview(@Query('startDate') startDate?: string, @Query('endDate') endDate?: string) {
+    return this.dashboardService.getCoordinationOverview(startDate, endDate);
+  }
+
+  @Get("coordination/debug")
+  @ApiOperation({ summary: "Debug: visao consolidada com dados brutos para investigacao" })
+  getCoordinationOverviewDebug(@Query('startDate') startDate?: string, @Query('endDate') endDate?: string) {
+    return this.dashboardService.getCoordinationOverviewDebug(startDate, endDate);
   }
 }

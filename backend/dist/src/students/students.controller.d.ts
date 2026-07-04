@@ -7,11 +7,11 @@ export declare class StudentsController {
     constructor(studentsService: StudentsService);
     create(createStudentDto: CreateStudentDto): import(".prisma/client").Prisma.Prisma__StudentClient<{
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
         registrationNumber: string;
         tccTitle: string | null;
         status: import(".prisma/client").$Enums.StudentStatus;
+        createdAt: Date;
+        updatedAt: Date;
         userId: string;
         advisorId: string;
     }, never, import("@prisma/client/runtime/library").DefaultArgs>;
@@ -19,7 +19,28 @@ export declare class StudentsController {
         user: Express.User;
     }, query: ListStudentsDto): Promise<{
         data: ({
+            user: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                name: string;
+                email: string;
+                passwordHash: string;
+                role: import(".prisma/client").$Enums.Role;
+                isActive: boolean;
+            };
             advisor: {
+                user: {
+                    id: string;
+                    createdAt: Date;
+                    updatedAt: Date;
+                    name: string;
+                    email: string;
+                    passwordHash: string;
+                    role: import(".prisma/client").$Enums.Role;
+                    isActive: boolean;
+                };
+            } & {
                 id: string;
                 createdAt: Date;
                 updatedAt: Date;
@@ -27,23 +48,13 @@ export declare class StudentsController {
                 expertiseArea: string | null;
                 maxAdvisees: number;
             };
-            user: {
-                id: string;
-                name: string;
-                email: string;
-                passwordHash: string;
-                role: import(".prisma/client").$Enums.Role;
-                isActive: boolean;
-                createdAt: Date;
-                updatedAt: Date;
-            };
         } & {
             id: string;
-            createdAt: Date;
-            updatedAt: Date;
             registrationNumber: string;
             tccTitle: string | null;
             status: import(".prisma/client").$Enums.StudentStatus;
+            createdAt: Date;
+            updatedAt: Date;
             userId: string;
             advisorId: string;
         })[];
@@ -54,8 +65,31 @@ export declare class StudentsController {
             totalPages: number;
         };
     }>;
-    findOne(id: string): Promise<{
+    findOne(req: {
+        user: Express.User;
+    }, id: string): Promise<{
+        user: {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            name: string;
+            email: string;
+            passwordHash: string;
+            role: import(".prisma/client").$Enums.Role;
+            isActive: boolean;
+        };
         advisor: {
+            user: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                name: string;
+                email: string;
+                passwordHash: string;
+                role: import(".prisma/client").$Enums.Role;
+                isActive: boolean;
+            };
+        } & {
             id: string;
             createdAt: Date;
             updatedAt: Date;
@@ -63,37 +97,31 @@ export declare class StudentsController {
             expertiseArea: string | null;
             maxAdvisees: number;
         };
-        user: {
-            id: string;
-            name: string;
-            email: string;
-            passwordHash: string;
-            role: import(".prisma/client").$Enums.Role;
-            isActive: boolean;
-            createdAt: Date;
-            updatedAt: Date;
-        };
     } & {
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
         registrationNumber: string;
         tccTitle: string | null;
         status: import(".prisma/client").$Enums.StudentStatus;
+        createdAt: Date;
+        updatedAt: Date;
         userId: string;
         advisorId: string;
     }>;
-    update(id: string, updateStudentDto: UpdateStudentDto): Promise<{
+    update(req: {
+        user: Express.User;
+    }, id: string, updateStudentDto: UpdateStudentDto): Promise<{
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
         registrationNumber: string;
         tccTitle: string | null;
         status: import(".prisma/client").$Enums.StudentStatus;
+        createdAt: Date;
+        updatedAt: Date;
         userId: string;
         advisorId: string;
     }>;
-    remove(id: string): Promise<{
+    remove(req: {
+        user: Express.User;
+    }, id: string): Promise<{
         message: string;
     }>;
 }

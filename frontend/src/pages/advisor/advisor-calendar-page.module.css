@@ -1,0 +1,155 @@
+.page {
+  display: grid;
+  gap: 1rem;
+}
+
+.hero {
+  min-height: 108px;
+  border-radius: 1.1rem;
+  padding: 1.35rem 1.6rem;
+  background: linear-gradient(90deg, #edf4ff 0%, #f4f8ff 100%);
+  box-shadow: 0 6px 18px rgba(10, 41, 102, 0.04);
+  display: flex;
+  align-items: center;
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  color: #1f53b2;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.title {
+  margin: 0;
+  color: #45556f;
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  font-weight: 700;
+}
+
+.card {
+  border: 1px solid #edf0f5;
+  border-radius: 1.2rem;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.035);
+  padding: 1rem;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.cardTitle {
+  margin: 0;
+  color: #334155;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.cardSubtitle {
+  margin: 0.2rem 0 0;
+  color: #64748b;
+  font-size: 0.84rem;
+}
+
+.countPill {
+  border-radius: 999px;
+  border: 1px solid #dbeafe;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.3rem 0.65rem;
+}
+
+.tableWrap {
+  margin-top: 0.85rem;
+  border-radius: 0.8rem;
+  border: 1px solid #edf1f7;
+  overflow: auto;
+}
+
+.table {
+  min-width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  text-align: left;
+  padding: 0.68rem 0.8rem;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.table td {
+  padding: 0.68rem 0.8rem;
+  border-top: 1px solid #edf1f7;
+  color: #1e293b;
+  font-size: 0.85rem;
+}
+
+.nameCell {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.emptyCell {
+  text-align: center;
+  color: #64748b;
+  padding: 1rem;
+}
+
+.badge {
+  border-radius: 999px;
+  padding: 0.16rem 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.badgeAmber {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.badgeGreen {
+  background: #dcfce7;
+  color: #047857;
+}
+
+.badgeRose {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+.badgeNeutral {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.statusText {
+  margin: 0.85rem 0 0;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.errorText {
+  margin: 0.85rem 0 0;
+  color: #be123c;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding: 1rem;
+  }
+
+  .cardHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

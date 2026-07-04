@@ -7,31 +7,21 @@ export declare class MeetingsController {
     constructor(meetingsService: MeetingsService);
     create(createMeetingDto: CreateMeetingDto): import(".prisma/client").Prisma.Prisma__MeetingClient<{
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        status: import(".prisma/client").$Enums.MeetingStatus;
-        advisorId: string;
         startsAt: Date;
         endsAt: Date | null;
         location: string | null;
         meetingLink: string | null;
         minutes: string | null;
+        status: import(".prisma/client").$Enums.MeetingStatus;
+        createdAt: Date;
+        updatedAt: Date;
+        advisorId: string;
         studentId: string;
     }, never, import("@prisma/client/runtime/library").DefaultArgs>;
     findAll(req: {
         user: Express.User;
     }, query: ListMeetingsDto): Promise<{
         data: ({
-            student: {
-                id: string;
-                createdAt: Date;
-                updatedAt: Date;
-                registrationNumber: string;
-                tccTitle: string | null;
-                status: import(".prisma/client").$Enums.StudentStatus;
-                userId: string;
-                advisorId: string;
-            };
             advisor: {
                 id: string;
                 createdAt: Date;
@@ -40,17 +30,38 @@ export declare class MeetingsController {
                 expertiseArea: string | null;
                 maxAdvisees: number;
             };
+            student: {
+                user: {
+                    id: string;
+                    createdAt: Date;
+                    updatedAt: Date;
+                    name: string;
+                    email: string;
+                    passwordHash: string;
+                    role: import(".prisma/client").$Enums.Role;
+                    isActive: boolean;
+                };
+            } & {
+                id: string;
+                status: import(".prisma/client").$Enums.StudentStatus;
+                createdAt: Date;
+                updatedAt: Date;
+                advisorId: string;
+                userId: string;
+                registrationNumber: string;
+                tccTitle: string | null;
+            };
         } & {
             id: string;
-            createdAt: Date;
-            updatedAt: Date;
-            status: import(".prisma/client").$Enums.MeetingStatus;
-            advisorId: string;
             startsAt: Date;
             endsAt: Date | null;
             location: string | null;
             meetingLink: string | null;
             minutes: string | null;
+            status: import(".prisma/client").$Enums.MeetingStatus;
+            createdAt: Date;
+            updatedAt: Date;
+            advisorId: string;
             studentId: string;
         })[];
         meta: {
@@ -60,33 +71,48 @@ export declare class MeetingsController {
             totalPages: number;
         };
     }>;
-    findOne(id: string): Promise<{
+    findOne(req: {
+        user: Express.User;
+    }, id: string): Promise<{
+        advisor: {
+            id: string;
+            userId: string;
+        };
+        student: {
+            id: string;
+            userId: string;
+        };
+    } & {
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        status: import(".prisma/client").$Enums.MeetingStatus;
-        advisorId: string;
         startsAt: Date;
         endsAt: Date | null;
         location: string | null;
         meetingLink: string | null;
         minutes: string | null;
-        studentId: string;
-    }>;
-    update(id: string, updateMeetingDto: UpdateMeetingDto): Promise<{
-        id: string;
+        status: import(".prisma/client").$Enums.MeetingStatus;
         createdAt: Date;
         updatedAt: Date;
-        status: import(".prisma/client").$Enums.MeetingStatus;
         advisorId: string;
+        studentId: string;
+    }>;
+    update(req: {
+        user: Express.User;
+    }, id: string, updateMeetingDto: UpdateMeetingDto): Promise<{
+        id: string;
         startsAt: Date;
         endsAt: Date | null;
         location: string | null;
         meetingLink: string | null;
         minutes: string | null;
+        status: import(".prisma/client").$Enums.MeetingStatus;
+        createdAt: Date;
+        updatedAt: Date;
+        advisorId: string;
         studentId: string;
     }>;
-    remove(id: string): Promise<{
+    remove(req: {
+        user: Express.User;
+    }, id: string): Promise<{
         message: string;
     }>;
 }

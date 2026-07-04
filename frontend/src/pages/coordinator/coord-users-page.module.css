@@ -1,0 +1,269 @@
+.page {
+  display: grid;
+  gap: 1.05rem;
+}
+
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.headerTitle {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.05;
+  font-weight: 800;
+  color: #15356f;
+}
+
+.headerSubtitle {
+  margin: 0.35rem 0 0;
+  font-size: 1.25rem;
+  color: #64748b;
+}
+
+.newButton {
+  border-radius: 0.7rem;
+  background: #2563eb;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.78rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+}
+
+.newButton:hover {
+  background: #1d4ed8;
+}
+
+.card {
+  border-radius: 0.85rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.tableHeader {
+  min-height: 78px;
+  padding: 0 1.1rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  border-bottom: 1px solid #e5ebf4;
+}
+
+.searchWrap {
+  height: 44px;
+  min-width: 286px;
+  border: 1px solid #d9e2f0;
+  border-radius: 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0 0.75rem;
+  background: #fff;
+}
+
+.searchIcon {
+  color: #94a3b8;
+}
+
+.searchInput {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  font-size: 0.92rem;
+  color: #334155;
+}
+
+.usersTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.usersTable th {
+  text-align: left;
+  padding: 0.82rem 1.1rem;
+  border-bottom: 1px solid #e5ebf4;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.thLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+}
+
+.usersTable td {
+  padding: 0.82rem 1.1rem;
+  border-bottom: 1px solid #edf2f9;
+  vertical-align: middle;
+}
+
+.userIdentity {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.userAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.userName {
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.userEmail {
+  font-size: 0.95rem;
+  color: #52617b;
+}
+
+.roleBadge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.45rem;
+  padding: 0.32rem 0.62rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.roleStudent {
+  color: #2563eb;
+  background: #eaf1ff;
+}
+
+.roleAdvisor {
+  color: #7c3aed;
+  background: #f2eaff;
+}
+
+.roleCoord {
+  color: #059669;
+  background: #e7f9f0;
+}
+
+.activeWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.activeDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #24b36b;
+}
+
+.activeDotOff {
+  background: #94a3b8;
+}
+
+.activeLabel {
+  color: #24b36b;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.actionsCell {
+  text-align: right;
+  width: 52px;
+}
+
+.actionButton {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: #7c8aa5;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.actionButton:hover {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.pagination {
+  height: 66px;
+  padding: 0 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.paginationInfo {
+  color: #52617b;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.paginationControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pagerArrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 0.55rem;
+  border: 1px solid #dbe4f2;
+  background: #fff;
+  color: #93a3bd;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.pagerArrow:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pageBox {
+  width: 34px;
+  height: 34px;
+  border-radius: 0.55rem;
+  border: 2px solid #3b82f6;
+  color: #2563eb;
+  background: #f8fbff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .headerTitle {
+    font-size: 2.15rem;
+  }
+
+  .headerSubtitle {
+    font-size: 1.15rem;
+  }
+
+  .searchWrap {
+    min-width: 210px;
+  }
+}

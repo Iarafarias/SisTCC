@@ -48,6 +48,9 @@ let StudentsService = class StudentsService {
                     meta: { page, limit, total: 0, totalPages: 0 },
                 };
             }
+            if (query.advisorId) {
+                throw new common_1.ForbiddenException("Acesso negado a filtros de orientador para aluno");
+            }
             where.id = student.id;
         }
         if (user.role === client_1.Role.ADVISOR) {
@@ -58,6 +61,9 @@ let StudentsService = class StudentsService {
                     meta: { page, limit, total: 0, totalPages: 0 },
                 };
             }
+            if (query.advisorId && query.advisorId !== advisor.id) {
+                throw new common_1.ForbiddenException("Acesso negado a alunos de outro orientador");
+            }
             where.advisorId = advisor.id;
         }
         const [data, total] = await Promise.all([
@@ -65,7 +71,7 @@ let StudentsService = class StudentsService {
                 where,
                 skip,
                 take: limit,
-                include: { user: true, advisor: true },
+                include: { user: true, advisor: { include: { user: true } } },
                 orderBy,
             }),
             this.prisma.student.count({ where }),
@@ -80,22 +86,35 @@ let StudentsService = class StudentsService {
             },
         };
     }
-    async findOne(id) {
+    async findOne(user, id) {
         const student = await this.prisma.student.findUnique({
             where: { id },
-            include: { user: true, advisor: true },
+            include: {
+                user: true,
+                advisor: { include: { user: true } },
+            },
         });
         if (!student) {
             throw new common_1.NotFoundException("Aluno não encontrado");
         }
+        if (user.role === client_1.Role.ADVISOR) {
+            if (student.advisor.userId !== user.userId) {
+                throw new common_1.ForbiddenException("Acesso negado a aluno de outro orientador");
+            }
+        }
+        if (user.role === client_1.Role.STUDENT) {
+            if (student.userId !== user.userId) {
+                throw new common_1.ForbiddenException("Acesso negado a dados de outro aluno");
+            }
+        }
         return student;
     }
-    async update(id, updateStudentDto) {
-        await this.findOne(id);
+    async update(user, id, updateStudentDto) {
+        await this.findOne(user, id);
         return this.prisma.student.update({ where: { id }, data: updateStudentDto });
     }
-    async remove(id) {
-        await this.findOne(id);
+    async remove(user, id) {
+        await this.findOne(user, id);
         await this.prisma.student.delete({ where: { id } });
         return { message: "Aluno removido com sucesso" };
     }

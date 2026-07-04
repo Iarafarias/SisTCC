@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import { ForbiddenException, Injectable, NotFoundException } from "@nestjs/common";
 import { Prisma, Role } from "@prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
 import { CreateStudentDto } from "./dto/create-student.dto";
@@ -44,6 +44,11 @@ export class StudentsService {
           meta: { page, limit, total: 0, totalPages: 0 },
         };
       }
+
+      if (query.advisorId) {
+        throw new ForbiddenException("Acesso negado a filtros de orientador para aluno");
+      }
+
       where.id = student.id;
     }
 
@@ -55,6 +60,11 @@ export class StudentsService {
           meta: { page, limit, total: 0, totalPages: 0 },
         };
       }
+
+      if (query.advisorId && query.advisorId !== advisor.id) {
+        throw new ForbiddenException("Acesso negado a alunos de outro orientador");
+      }
+
       where.advisorId = advisor.id;
     }
 
@@ -63,7 +73,7 @@ export class StudentsService {
         where,
         skip,
         take: limit,
-        include: { user: true, advisor: true },
+        include: { user: true, advisor: { include: { user: true } } },
         orderBy,
       }),
       this.prisma.student.count({ where }),
@@ -80,24 +90,41 @@ export class StudentsService {
     };
   }
 
-  async findOne(id: string) {
+  async findOne(user: Express.User, id: string) {
     const student = await this.prisma.student.findUnique({
       where: { id },
-      include: { user: true, advisor: true },
+      include: {
+        user: true,
+        advisor: { include: { user: true } },
+      },
     });
+
     if (!student) {
       throw new NotFoundException("Aluno não encontrado");
     }
+
+    if (user.role === Role.ADVISOR) {
+      if (student.advisor.userId !== user.userId) {
+        throw new ForbiddenException("Acesso negado a aluno de outro orientador");
+      }
+    }
+
+    if (user.role === Role.STUDENT) {
+      if (student.userId !== user.userId) {
+        throw new ForbiddenException("Acesso negado a dados de outro aluno");
+      }
+    }
+
     return student;
   }
 
-  async update(id: string, updateStudentDto: UpdateStudentDto) {
-    await this.findOne(id);
+  async update(user: Express.User, id: string, updateStudentDto: UpdateStudentDto) {
+    await this.findOne(user, id);
     return this.prisma.student.update({ where: { id }, data: updateStudentDto });
   }
 
-  async remove(id: string) {
-    await this.findOne(id);
+  async remove(user: Express.User, id: string) {
+    await this.findOne(user, id);
     await this.prisma.student.delete({ where: { id } });
     return { message: "Aluno removido com sucesso" };
   }

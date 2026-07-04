@@ -1,0 +1,189 @@
+.page {
+  display: grid;
+  gap: 1rem;
+}
+
+.hero {
+  min-height: 108px;
+  border-radius: 1.1rem;
+  padding: 1.35rem 1.6rem;
+  background: linear-gradient(90deg, #edf4ff 0%, #f4f8ff 100%);
+  box-shadow: 0 6px 18px rgba(10, 41, 102, 0.04);
+  display: flex;
+  align-items: center;
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  color: #1f53b2;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.title {
+  margin: 0;
+  color: #45556f;
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  font-weight: 700;
+}
+
+.card {
+  border: 1px solid #edf0f5;
+  border-radius: 1.2rem;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.035);
+  padding: 1rem;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.cardTitle {
+  margin: 0;
+  color: #334155;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.cardSubtitle {
+  margin: 0.2rem 0 0;
+  color: #64748b;
+  font-size: 0.84rem;
+}
+
+.backLink {
+  height: 32px;
+  border-radius: 0.6rem;
+  border: 1px solid #dbe3ef;
+  background: #fff;
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.65rem;
+}
+
+.backLink:hover {
+  background: #f8fafc;
+}
+
+.form {
+  margin-top: 0.85rem;
+  display: grid;
+  gap: 0.72rem;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.fieldGroup {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.label {
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.input,
+.textarea {
+  border: 1px solid #dbe3ef;
+  border-radius: 0.6rem;
+  background: #fff;
+  color: #334155;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.input {
+  height: 40px;
+  padding: 0 0.68rem;
+}
+
+.textarea {
+  min-height: 100px;
+  padding: 0.6rem 0.68rem;
+  resize: vertical;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 2px #dbeafe;
+}
+
+.actions {
+  margin-top: 0.2rem;
+}
+
+.submitButton {
+  height: 40px;
+  border: 1px solid #2563eb;
+  border-radius: 0.6rem;
+  background: #2563eb;
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  cursor: pointer;
+}
+
+.submitButton:hover {
+  background: #1d4ed8;
+}
+
+.submitButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.successText {
+  margin: 0.7rem 0 0;
+  color: #047857;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.errorText {
+  margin: 0.7rem 0 0;
+  color: #be123c;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.statusText {
+  margin: 0.7rem 0 0;
+  color: #475569;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+@media (max-width: 780px) {
+  .hero {
+    padding: 1rem;
+  }
+
+  .cardHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .row2 {
+    grid-template-columns: 1fr;
+  }
+}

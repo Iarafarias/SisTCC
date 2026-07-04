@@ -1,0 +1,311 @@
+.page {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.hero {
+  min-height: 108px;
+  border-radius: 1.1rem;
+  padding: 1.35rem 1.6rem;
+  background: linear-gradient(90deg, #edf4ff 0%, #f4f8ff 100%);
+  box-shadow: 0 6px 18px rgba(10, 41, 102, 0.04);
+  display: flex;
+  align-items: center;
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  color: #1f53b2;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.title {
+  margin: 0;
+  color: #45556f;
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  font-weight: 700;
+}
+
+.errorBanner {
+  margin: 0;
+  border: 1px solid #fecdd3;
+  background: #fff1f2;
+  color: #be123c;
+  border-radius: 0.75rem;
+  padding: 0.62rem 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.summaryCard {
+  border-radius: 1.2rem;
+  border: 1px solid #edf0f5;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.035);
+  padding: 1rem 1.1rem;
+}
+
+.summaryLabel {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.summaryValue {
+  margin: 0.35rem 0 0;
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.summarySub {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.summaryCardBlue {
+  border-color: rgba(37, 99, 235, 0.15);
+}
+
+.summaryCardBlue .summaryValue,
+.summaryCardBlue .summarySub {
+  color: #1d4ed8;
+}
+
+.summaryCardAmber {
+  border-color: rgba(245, 158, 11, 0.14);
+}
+
+.summaryCardAmber .summaryValue,
+.summaryCardAmber .summarySub {
+  color: #d97706;
+}
+
+.summaryCardRose {
+  border-color: rgba(225, 29, 72, 0.14);
+}
+
+.summaryCardRose .summaryValue,
+.summaryCardRose .summarySub {
+  color: #be123c;
+}
+
+.summaryCardGreen {
+  border-color: rgba(16, 185, 129, 0.14);
+}
+
+.summaryCardGreen .summaryValue,
+.summaryCardGreen .summarySub {
+  color: #059669;
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.95rem;
+}
+
+.card {
+  border: 1px solid #edf0f5;
+  border-radius: 1.2rem;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.035);
+  padding: 1rem;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.cardTitle {
+  margin: 0;
+  color: #334155;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.cardSubtitle {
+  margin: 0.2rem 0 0;
+  color: #64748b;
+  font-size: 0.84rem;
+}
+
+.linkAction {
+  color: #1d4ed8;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.linkAction:hover {
+  color: #1e40af;
+}
+
+.tableWrap {
+  margin-top: 0.85rem;
+  border-radius: 0.8rem;
+  border: 1px solid #edf1f7;
+  overflow: auto;
+}
+
+.table {
+  min-width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  text-align: left;
+  padding: 0.65rem 0.8rem;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.table td {
+  padding: 0.65rem 0.8rem;
+  border-top: 1px solid #edf1f7;
+  color: #1e293b;
+  font-size: 0.85rem;
+}
+
+.actionsGrid {
+  margin-top: 0.85rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.actionLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.72rem;
+  background: #f8fafc;
+  color: #334155;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.actionLink:hover {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.itemList {
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.itemRow {
+  border: 1px solid #edf1f7;
+  border-radius: 0.75rem;
+  background: #f8fafc;
+  padding: 0.68rem 0.72rem;
+}
+
+.itemHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.itemHeader strong {
+  color: #0f172a;
+  font-size: 0.86rem;
+}
+
+.itemMeta {
+  margin: 0.25rem 0 0;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.badge {
+  border-radius: 999px;
+  padding: 0.16rem 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.badgeBlue {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.badgeAmber {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.badgeGreen {
+  background: #dcfce7;
+  color: #047857;
+}
+
+.badgeRose {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+.badgeNeutral {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.statusText {
+  margin: 0.75rem 0 0;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.errorText {
+  margin: 0.75rem 0 0;
+  color: #be123c;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1080px) {
+  .summaryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero {
+    padding: 1rem;
+  }
+
+  .summaryGrid {
+    grid-template-columns: 1fr;
+  }
+}

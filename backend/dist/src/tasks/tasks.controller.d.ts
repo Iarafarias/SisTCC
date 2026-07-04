@@ -7,11 +7,11 @@ export declare class TasksController {
     constructor(tasksService: TasksService);
     create(createTaskDto: CreateTaskDto): import(".prisma/client").Prisma.Prisma__TaskClient<{
         id: string;
+        status: import(".prisma/client").$Enums.TaskStatus;
         createdAt: Date;
         updatedAt: Date;
-        description: string | null;
-        status: import(".prisma/client").$Enums.TaskStatus;
         advisorId: string;
+        description: string | null;
         studentId: string;
         title: string;
         dueDate: Date;
@@ -21,16 +21,6 @@ export declare class TasksController {
         user: Express.User;
     }, query: ListTasksDto): Promise<{
         data: ({
-            student: {
-                id: string;
-                createdAt: Date;
-                updatedAt: Date;
-                registrationNumber: string;
-                tccTitle: string | null;
-                status: import(".prisma/client").$Enums.StudentStatus;
-                userId: string;
-                advisorId: string;
-            };
             advisor: {
                 id: string;
                 createdAt: Date;
@@ -39,13 +29,23 @@ export declare class TasksController {
                 expertiseArea: string | null;
                 maxAdvisees: number;
             };
+            student: {
+                id: string;
+                registrationNumber: string;
+                tccTitle: string | null;
+                status: import(".prisma/client").$Enums.StudentStatus;
+                createdAt: Date;
+                updatedAt: Date;
+                userId: string;
+                advisorId: string;
+            };
         } & {
             id: string;
+            status: import(".prisma/client").$Enums.TaskStatus;
             createdAt: Date;
             updatedAt: Date;
-            description: string | null;
-            status: import(".prisma/client").$Enums.TaskStatus;
             advisorId: string;
+            description: string | null;
             studentId: string;
             title: string;
             dueDate: Date;
@@ -58,31 +58,46 @@ export declare class TasksController {
             totalPages: number;
         };
     }>;
-    findOne(id: string): Promise<{
+    findOne(req: {
+        user: Express.User;
+    }, id: string): Promise<{
+        advisor: {
+            id: string;
+            userId: string;
+        };
+        student: {
+            id: string;
+            userId: string;
+        };
+    } & {
         id: string;
+        status: import(".prisma/client").$Enums.TaskStatus;
         createdAt: Date;
         updatedAt: Date;
-        description: string | null;
-        status: import(".prisma/client").$Enums.TaskStatus;
         advisorId: string;
+        description: string | null;
         studentId: string;
         title: string;
         dueDate: Date;
         completedAt: Date | null;
     }>;
-    update(id: string, updateTaskDto: UpdateTaskDto): Promise<{
+    update(req: {
+        user: Express.User;
+    }, id: string, updateTaskDto: UpdateTaskDto): Promise<{
         id: string;
+        status: import(".prisma/client").$Enums.TaskStatus;
         createdAt: Date;
         updatedAt: Date;
-        description: string | null;
-        status: import(".prisma/client").$Enums.TaskStatus;
         advisorId: string;
+        description: string | null;
         studentId: string;
         title: string;
         dueDate: Date;
         completedAt: Date | null;
     }>;
-    remove(id: string): Promise<{
+    remove(req: {
+        user: Express.User;
+    }, id: string): Promise<{
         message: string;
     }>;
 }

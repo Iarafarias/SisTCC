@@ -45,21 +45,21 @@ export class TasksController {
   @Get(":id")
   @Roles(Role.COORDINATION, Role.ADVISOR, Role.STUDENT)
   @ApiOperation({ summary: "Buscar tarefa por ID" })
-  findOne(@Param("id", ParseUUIDPipe) id: string) {
-    return this.tasksService.findOne(id);
+  findOne(@Req() req: { user: Express.User }, @Param("id", ParseUUIDPipe) id: string) {
+    return this.tasksService.findOne(req.user, id);
   }
 
   @Patch(":id")
   @Roles(Role.COORDINATION, Role.ADVISOR)
   @ApiOperation({ summary: "Atualizar tarefa" })
-  update(@Param("id", ParseUUIDPipe) id: string, @Body() updateTaskDto: UpdateTaskDto) {
-    return this.tasksService.update(id, updateTaskDto);
+  update(@Req() req: { user: Express.User }, @Param("id", ParseUUIDPipe) id: string, @Body() updateTaskDto: UpdateTaskDto) {
+    return this.tasksService.update(req.user, id, updateTaskDto);
   }
 
   @Delete(":id")
   @Roles(Role.COORDINATION, Role.ADVISOR)
   @ApiOperation({ summary: "Remover tarefa" })
-  remove(@Param("id", ParseUUIDPipe) id: string) {
-    return this.tasksService.remove(id);
+  remove(@Req() req: { user: Express.User }, @Param("id", ParseUUIDPipe) id: string) {
+    return this.tasksService.remove(req.user, id);
   }
 }

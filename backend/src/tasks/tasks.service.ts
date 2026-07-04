@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import { ForbiddenException, Injectable, NotFoundException } from "@nestjs/common";
 import { Prisma, Role } from "@prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
 import { CreateTaskDto } from "./dto/create-task.dto";
@@ -52,6 +52,11 @@ export class TasksService {
           meta: { page, limit, total: 0, totalPages: 0 },
         };
       }
+
+      if (query.advisorId && query.advisorId !== advisor.id) {
+        throw new ForbiddenException("Acesso negado a tarefas de outro orientador");
+      }
+
       where.advisorId = advisor.id;
     }
 
@@ -63,6 +68,11 @@ export class TasksService {
           meta: { page, limit, total: 0, totalPages: 0 },
         };
       }
+
+      if (query.studentId && query.studentId !== student.id) {
+        throw new ForbiddenException("Acesso negado a tarefas de outro aluno");
+      }
+
       where.studentId = student.id;
     }
 
@@ -88,21 +98,41 @@ export class TasksService {
     };
   }
 
-  async findOne(id: string) {
-    const task = await this.prisma.task.findUnique({ where: { id } });
+  async findOne(user: Express.User, id: string) {
+    const task = await this.prisma.task.findUnique({
+      where: { id },
+      include: {
+        advisor: { select: { id: true, userId: true } },
+        student: { select: { id: true, userId: true } },
+      },
+    });
+
     if (!task) {
       throw new NotFoundException("Tarefa não encontrada");
     }
+
+    if (user.role === Role.ADVISOR) {
+      if (task.advisor.userId !== user.userId) {
+        throw new ForbiddenException("Acesso negado a tarefas de outro orientador");
+      }
+    }
+
+    if (user.role === Role.STUDENT) {
+      if (task.student.userId !== user.userId) {
+        throw new ForbiddenException("Acesso negado a tarefas de outro aluno");
+      }
+    }
+
     return task;
   }
 
-  async update(id: string, updateTaskDto: UpdateTaskDto) {
-    await this.findOne(id);
+  async update(user: Express.User, id: string, updateTaskDto: UpdateTaskDto) {
+    await this.findOne(user, id);
     return this.prisma.task.update({ where: { id }, data: updateTaskDto });
   }
 
-  async remove(id: string) {
-    await this.findOne(id);
+  async remove(user: Express.User, id: string) {
+    await this.findOne(user, id);
     await this.prisma.task.delete({ where: { id } });
     return { message: "Tarefa removida com sucesso" };
   }

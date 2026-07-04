@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import { ForbiddenException, Injectable, NotFoundException } from "@nestjs/common";
 import { Prisma, Role } from "@prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
 import { CreateMeetingDto } from "./dto/create-meeting.dto";
@@ -44,6 +44,11 @@ export class MeetingsService {
           meta: { page, limit, total: 0, totalPages: 0 },
         };
       }
+
+      if (query.advisorId && query.advisorId !== advisor.id) {
+        throw new ForbiddenException("Acesso negado a reuniões de outro orientador");
+      }
+
       where.advisorId = advisor.id;
     }
 
@@ -55,6 +60,11 @@ export class MeetingsService {
           meta: { page, limit, total: 0, totalPages: 0 },
         };
       }
+
+      if (query.studentId && query.studentId !== student.id) {
+        throw new ForbiddenException("Acesso negado a reuniões de outro aluno");
+      }
+
       where.studentId = student.id;
     }
 
@@ -63,7 +73,14 @@ export class MeetingsService {
         where,
         skip,
         take: limit,
-        include: { advisor: true, student: true },
+        include: {
+          advisor: true,
+          student: {
+            include: {
+              user: true,
+            },
+          },
+        },
         orderBy,
       }),
       this.prisma.meeting.count({ where }),
@@ -80,21 +97,41 @@ export class MeetingsService {
     };
   }
 
-  async findOne(id: string) {
-    const meeting = await this.prisma.meeting.findUnique({ where: { id } });
+  async findOne(user: Express.User, id: string) {
+    const meeting = await this.prisma.meeting.findUnique({
+      where: { id },
+      include: {
+        advisor: { select: { id: true, userId: true } },
+        student: { select: { id: true, userId: true } },
+      },
+    });
+
     if (!meeting) {
       throw new NotFoundException("Reunião não encontrada");
     }
+
+    if (user.role === Role.ADVISOR) {
+      if (meeting.advisor.userId !== user.userId) {
+        throw new ForbiddenException("Acesso negado a reuniões de outro orientador");
+      }
+    }
+
+    if (user.role === Role.STUDENT) {
+      if (meeting.student.userId !== user.userId) {
+        throw new ForbiddenException("Acesso negado a reuniões de outro aluno");
+      }
+    }
+
     return meeting;
   }
 
-  async update(id: string, updateMeetingDto: UpdateMeetingDto) {
-    await this.findOne(id);
+  async update(user: Express.User, id: string, updateMeetingDto: UpdateMeetingDto) {
+    await this.findOne(user, id);
     return this.prisma.meeting.update({ where: { id }, data: updateMeetingDto });
   }
 
-  async remove(id: string) {
-    await this.findOne(id);
+  async remove(user: Express.User, id: string) {
+    await this.findOne(user, id);
     await this.prisma.meeting.delete({ where: { id } });
     return { message: "Reunião removida com sucesso" };
   }

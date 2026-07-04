@@ -33,14 +33,14 @@ let MeetingsController = class MeetingsController {
     findAll(req, query) {
         return this.meetingsService.findAll(req.user, query);
     }
-    findOne(id) {
-        return this.meetingsService.findOne(id);
+    findOne(req, id) {
+        return this.meetingsService.findOne(req.user, id);
     }
-    update(id, updateMeetingDto) {
-        return this.meetingsService.update(id, updateMeetingDto);
+    update(req, id, updateMeetingDto) {
+        return this.meetingsService.update(req.user, id, updateMeetingDto);
     }
-    remove(id) {
-        return this.meetingsService.remove(id);
+    remove(req, id) {
+        return this.meetingsService.remove(req.user, id);
     }
 };
 exports.MeetingsController = MeetingsController;
@@ -67,28 +67,31 @@ __decorate([
     (0, common_1.Get)(":id"),
     (0, roles_decorator_1.Roles)(client_1.Role.COORDINATION, client_1.Role.ADVISOR, client_1.Role.STUDENT),
     (0, swagger_1.ApiOperation)({ summary: "Buscar reunião por ID" }),
-    __param(0, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [Object, String]),
     __metadata("design:returntype", void 0)
 ], MeetingsController.prototype, "findOne", null);
 __decorate([
     (0, common_1.Patch)(":id"),
     (0, roles_decorator_1.Roles)(client_1.Role.COORDINATION, client_1.Role.ADVISOR),
     (0, swagger_1.ApiOperation)({ summary: "Atualizar reunião" }),
-    __param(0, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
-    __param(1, (0, common_1.Body)()),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
+    __param(2, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, update_meeting_dto_1.UpdateMeetingDto]),
+    __metadata("design:paramtypes", [Object, String, update_meeting_dto_1.UpdateMeetingDto]),
     __metadata("design:returntype", void 0)
 ], MeetingsController.prototype, "update", null);
 __decorate([
     (0, common_1.Delete)(":id"),
     (0, roles_decorator_1.Roles)(client_1.Role.COORDINATION, client_1.Role.ADVISOR),
     (0, swagger_1.ApiOperation)({ summary: "Remover reunião" }),
-    __param(0, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [Object, String]),
     __metadata("design:returntype", void 0)
 ], MeetingsController.prototype, "remove", null);
 exports.MeetingsController = MeetingsController = __decorate([

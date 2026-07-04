@@ -45,21 +45,21 @@ export class StudentsController {
   @Get(":id")
   @Roles(Role.COORDINATION, Role.ADVISOR, Role.STUDENT)
   @ApiOperation({ summary: "Buscar aluno por ID" })
-  findOne(@Param("id", ParseUUIDPipe) id: string) {
-    return this.studentsService.findOne(id);
+  findOne(@Req() req: { user: Express.User }, @Param("id", ParseUUIDPipe) id: string) {
+    return this.studentsService.findOne(req.user, id);
   }
 
   @Patch(":id")
   @Roles(Role.COORDINATION)
   @ApiOperation({ summary: "Atualizar aluno" })
-  update(@Param("id", ParseUUIDPipe) id: string, @Body() updateStudentDto: UpdateStudentDto) {
-    return this.studentsService.update(id, updateStudentDto);
+  update(@Req() req: { user: Express.User }, @Param("id", ParseUUIDPipe) id: string, @Body() updateStudentDto: UpdateStudentDto) {
+    return this.studentsService.update(req.user, id, updateStudentDto);
   }
 
   @Delete(":id")
   @Roles(Role.COORDINATION)
   @ApiOperation({ summary: "Remover aluno" })
-  remove(@Param("id", ParseUUIDPipe) id: string) {
-    return this.studentsService.remove(id);
+  remove(@Req() req: { user: Express.User }, @Param("id", ParseUUIDPipe) id: string) {
+    return this.studentsService.remove(req.user, id);
   }
 }

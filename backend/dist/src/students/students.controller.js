@@ -33,14 +33,14 @@ let StudentsController = class StudentsController {
     findAll(req, query) {
         return this.studentsService.findAll(req.user, query);
     }
-    findOne(id) {
-        return this.studentsService.findOne(id);
+    findOne(req, id) {
+        return this.studentsService.findOne(req.user, id);
     }
-    update(id, updateStudentDto) {
-        return this.studentsService.update(id, updateStudentDto);
+    update(req, id, updateStudentDto) {
+        return this.studentsService.update(req.user, id, updateStudentDto);
     }
-    remove(id) {
-        return this.studentsService.remove(id);
+    remove(req, id) {
+        return this.studentsService.remove(req.user, id);
     }
 };
 exports.StudentsController = StudentsController;
@@ -67,28 +67,31 @@ __decorate([
     (0, common_1.Get)(":id"),
     (0, roles_decorator_1.Roles)(client_1.Role.COORDINATION, client_1.Role.ADVISOR, client_1.Role.STUDENT),
     (0, swagger_1.ApiOperation)({ summary: "Buscar aluno por ID" }),
-    __param(0, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [Object, String]),
     __metadata("design:returntype", void 0)
 ], StudentsController.prototype, "findOne", null);
 __decorate([
     (0, common_1.Patch)(":id"),
     (0, roles_decorator_1.Roles)(client_1.Role.COORDINATION),
     (0, swagger_1.ApiOperation)({ summary: "Atualizar aluno" }),
-    __param(0, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
-    __param(1, (0, common_1.Body)()),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
+    __param(2, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, update_student_dto_1.UpdateStudentDto]),
+    __metadata("design:paramtypes", [Object, String, update_student_dto_1.UpdateStudentDto]),
     __metadata("design:returntype", void 0)
 ], StudentsController.prototype, "update", null);
 __decorate([
     (0, common_1.Delete)(":id"),
     (0, roles_decorator_1.Roles)(client_1.Role.COORDINATION),
     (0, swagger_1.ApiOperation)({ summary: "Remover aluno" }),
-    __param(0, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [Object, String]),
     __metadata("design:returntype", void 0)
 ], StudentsController.prototype, "remove", null);
 exports.StudentsController = StudentsController = __decorate([
