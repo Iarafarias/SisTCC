@@ -27,7 +27,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3000
-      JWT_SECRET: change-this-in-production
+      JWT_SECRET: I@r791352
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/tcc_manager?schema=public
       CORS_ORIGIN: http://localhost:8080
     ports:
