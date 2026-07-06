@@ -15,23 +15,23 @@ const ROLE_LABELS: Record<Role, { title: string; subtitle: string }> = {
 const NAV_BY_ROLE: Record<Role, Array<{ to: string; label: string; icon: React.ReactNode }>> = {
   COORDINATION: [
     { to: "/coord/dashboard", label: "Dashboard", icon: <LayoutDashboard size={16} /> },
-    { to: "/coord/users", label: "Usuarios", icon: <Users size={16} /> },
+    { to: "/coord/users", label: "Usuários", icon: <Users size={16} /> },
     { to: "/coord/advisors", label: "Orientadores", icon: <Users size={16} /> },
     { to: "/coord/students", label: "Alunos", icon: <Users size={16} /> },
   ],
   ADVISOR: [
     { to: "/advisor/dashboard", label: "Dashboard", icon: <LayoutDashboard size={16} /> },
     { to: "/advisor/students", label: "Meus alunos", icon: <Users size={16} /> },
-    { to: "/advisor/calendar", label: "Calendario", icon: <CalendarDays size={16} /> },
-    { to: "/advisor/meetings", label: "Reunioes", icon: <ClipboardList size={16} /> },
+    { to: "/advisor/calendar", label: "Calendário", icon: <CalendarDays size={16} /> },
+    { to: "/advisor/meetings", label: "Reuniões", icon: <ClipboardList size={16} /> },
     { to: "/advisor/tasks", label: "Tarefas", icon: <ListChecks size={16} /> },
     { to: "/advisor/tasks/new", label: "Criar tarefa", icon: <ListChecks size={16} /> },
   ],
   STUDENT: [
     { to: "/student/dashboard", label: "Dashboard", icon: <LayoutDashboard size={16} /> },
-    { to: "/student/meetings", label: "Minhas reunioes", icon: <ClipboardList size={16} /> },
+    { to: "/student/meetings", label: "Minhas reuniões", icon: <ClipboardList size={16} /> },
     { to: "/student/tasks", label: "Minhas tarefas", icon: <ListChecks size={16} /> },
-    { to: "/student/calendar", label: "Calendario", icon: <CalendarDays size={16} /> },
+    { to: "/student/calendar", label: "Calendário", icon: <CalendarDays size={16} /> },
   ],
 };
 

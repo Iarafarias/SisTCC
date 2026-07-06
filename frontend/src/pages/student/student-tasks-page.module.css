@@ -1,0 +1,174 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #0f1a3c;
+}
+
+.subtitle {
+  margin: 0.35rem 0 0;
+  color: #5b7394;
+  font-size: 1.02rem;
+  font-weight: 500;
+}
+
+.card {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 1.35rem 1.45rem;
+  box-shadow: 0 16px 30px -24px rgba(15, 23, 42, 0.26);
+  border: 1px solid #edf2fb;
+}
+
+.tableWrapper {
+  margin-top: 0.55rem;
+}
+
+.headerLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.titleCell {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.titleIconWrap {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: #edf4ff;
+  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.taskTitle {
+  font-weight: 800;
+  color: #0f1a3c;
+  font-size: 1.05rem;
+}
+
+.taskDesc {
+  color: #5f7391;
+  font-size: 0.96rem;
+  margin-top: 0.42rem;
+}
+
+.dueDateWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.dueDateChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  background: #eaf1ff;
+  color: #2563eb;
+  border-radius: 0.55rem;
+  padding: 0.45rem 0.7rem;
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.dueDateSub {
+  color: #7184a1;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.statusOk {
+  color: #12803b;
+  background: #ddf6e7;
+}
+
+.statusInfo {
+  color: #1d4ed8;
+  background: #e7efff;
+}
+
+.statusNeutral {
+  color: #344054;
+  background: #f2f4f7;
+}
+
+.statusDanger {
+  color: #b42318;
+  background: #fee4e2;
+}
+
+.card table thead th {
+  border-bottom: 1px solid #e8effa;
+  padding: 1rem 1.7rem;
+}
+
+.card table tbody tr td {
+  vertical-align: middle;
+  padding: 1.15rem 1.7rem;
+}
+
+.card table tbody tr {
+  border-bottom: 1px solid #f0f4fb;
+}
+
+@media (max-width: 880px) {
+  .card {
+    padding: 0.9rem;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+  }
+
+  .taskTitle {
+    font-size: 0.98rem;
+  }
+
+  .taskDesc {
+    font-size: 0.9rem;
+  }
+
+  .dueDateChip,
+  .statusBadge {
+    font-size: 0.85rem;
+  }
+}

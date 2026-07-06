@@ -2,7 +2,7 @@ import React from "react";
 
 interface TableColumn<T> {
   key: string;
-  label: string;
+  label: React.ReactNode;
   render?: (row: T) => React.ReactNode;
 }
 

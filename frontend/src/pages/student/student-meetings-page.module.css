@@ -1,0 +1,151 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.05;
+  font-weight: 800;
+  color: #0f1a3c;
+}
+
+.subtitle {
+  margin: 0.35rem 0 0;
+  color: #64748b;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.newButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(180deg,#2563eb,#1e4ed8);
+  color: #fff;
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.card {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 1.5rem 1.25rem;
+  box-shadow: 0 18px 38px -26px rgba(15,23,42,0.28);
+  border: 1px solid #eef4ff;
+}
+
+.tableWrapper {
+  margin-top: 0.8rem;
+}
+
+.rowDate {
+  display: flex;
+  flex-direction: column;
+}
+
+.rowDateMain {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 0.96rem;
+}
+
+.rowDateSub {
+  color: #667085;
+  font-size: 0.85rem;
+}
+
+.headerCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.rowIcon {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 999px;
+  background: #eef6ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.locationCell {
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.statusOk { color: #12803b; background: #dff8e8; }
+.statusInfo { color: #1d4ed8; background: #e7efff; }
+.statusNeutral { color: #344054; background: #f2f4f7; }
+.statusDanger { color: #b42318; background: #fee4e2; }
+
+.card table thead th {
+  border-bottom: 1px solid #eef6fb;
+  padding: 0.9rem 1rem;
+}
+
+.card table tbody tr td {
+  vertical-align: middle;
+  padding: 0.85rem 1rem;
+}
+
+.card table tbody tr {
+  border-bottom: 1px solid #f4f7fb;
+}
+
+.card table tbody tr:hover td {
+  background: #ffffff;
+}
+
+.card table {
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+.note {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: center;
+}
+
+.noteChip {
+  background: rgba(237,246,255,0.7);
+  color: #334155;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.6rem;
+  font-weight: 600;
+}
+
+@media (max-width: 880px) {
+  .hero { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+  .newButton { align-self: stretch; justify-content: center; }
+}

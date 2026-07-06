@@ -1,0 +1,282 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.title {
+  margin: 0;
+  color: #0f1a3c;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin: 0;
+  color: #556987;
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.timelineRow {
+  display: grid;
+  grid-template-columns: 2.5rem 3.4rem 3.2rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.iconCol {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.circleIcon {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 999px;
+  background: #f2f6ff;
+  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  box-shadow: 0 8px 20px -18px rgba(15, 23, 42, 0.4);
+}
+
+.line {
+  position: absolute;
+  top: 2.2rem;
+  bottom: -1rem;
+  width: 1px;
+  background: #d8e1ef;
+}
+
+.timelineRow:last-child .line {
+  display: none;
+}
+
+.dateCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #0f1a3c;
+}
+
+.day {
+  color: #2563eb;
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.month {
+  margin-top: 0.2rem;
+  font-size: 1.2rem;
+  line-height: 1;
+  font-weight: 800;
+  color: #0f1a3c;
+}
+
+.year {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  line-height: 1;
+  font-weight: 600;
+  color: #5b6b86;
+}
+
+.timeCol {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: #0f1a3c;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.card {
+  background: #fff;
+  border-radius: 1rem;
+  border: 1px solid #edf2fb;
+  box-shadow: 0 14px 30px -25px rgba(15, 23, 42, 0.28);
+  padding: 0.9rem 1rem;
+  border-left-width: 4px;
+  min-height: 6.2rem;
+}
+
+.cardAccentSuccess {
+  border-left-color: #16a34a;
+}
+
+.cardAccentInfo {
+  border-left-color: #2563eb;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  border-radius: 0.55rem;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.badgeSuccess {
+  background: #dff5e8;
+  color: #12803b;
+}
+
+.badgeInfo {
+  background: #e8efff;
+  color: #1d4ed8;
+}
+
+.badgeDanger {
+  background: #fee4e2;
+  color: #b42318;
+}
+
+.badgeNeutral {
+  background: #f2f4f7;
+  color: #344054;
+}
+
+.cardTitle {
+  margin: 0.7rem 0 0;
+  color: #0f1a3c;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+.cardSubtitle {
+  margin: 0.35rem 0 0;
+  color: #42587a;
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 500;
+}
+
+.metaRow {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid #e9eff9;
+  padding-top: 0.65rem;
+}
+
+.metaItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: #2563eb;
+}
+
+.metaItem + .metaItem {
+  border-left: 1px solid #e8eef8;
+  padding-left: 1rem;
+}
+
+.metaLabel {
+  display: block;
+  color: #5b6b86;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.metaValue {
+  display: block;
+  margin-top: 0.2rem;
+  color: #0f1a3c;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.footerInfo {
+  margin: 0.4rem auto 0;
+  background: #edf4ff;
+  color: #3f5372;
+  border-radius: 0.6rem;
+  padding: 0.46rem 0.78rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+@media (max-width: 1100px) {
+  .timelineRow {
+    grid-template-columns: 2.2rem 2.9rem 2.7rem minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+
+  .title {
+    font-size: 1.7rem;
+  }
+
+  .day {
+    font-size: 1.55rem;
+  }
+
+  .month {
+    font-size: 1rem;
+  }
+
+  .year,
+  .timeCol {
+    font-size: 0.9rem;
+  }
+
+  .cardTitle {
+    font-size: 1.18rem;
+  }
+
+  .cardSubtitle {
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 820px) {
+  .timelineRow {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .iconCol,
+  .dateCol,
+  .timeCol {
+    display: none;
+  }
+
+  .card {
+    border-left-width: 3px;
+  }
+
+  .metaRow {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+
+  .metaItem + .metaItem {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
